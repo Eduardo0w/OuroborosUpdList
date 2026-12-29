@@ -1,0 +1,56 @@
+================================================================================
+Ouroboros Hub & Ouroboros Shield — Third-Party Filter Lists & Licenses
+================================================================================
+Generated: 2026-12-29
+Builder:   scripts/build-extension-rules.mjs
+
+Ouroboros Shield relies on open-source, community-maintained filter lists.
+The compiled MV3 rule files (rules/*.json, rules/cosmetic.css) and the list
+conversion script (scripts/build-extension-rules.mjs) are distributed under the
+open-source licenses listed below, separately from the proprietary Ouroboros Hub
+application code. Ouroboros Hub is an independent project with no official
+affiliation with or endorsement by the authors/maintainers of these lists.
+
+--------------------------------------------------------------------------------
+1. HaGeZi's DNS Blocklists (Ouroboros Shield Local DNS — Multi PRO / Mini)
+   Project:  https://github.com/hagezi/dns-blocklists
+   License:  GNU General Public License v3.0 (GNU GPL-3.0)
+   Text:     https://www.gnu.org/licenses/gpl-3.0.html
+   Delivery: Downloaded on-demand by the user at runtime (not bundled in binary).
+
+2. EasyList, EasyPrivacy, EasyList Portuguese, Fanboy's Social Blocking List & EasyList Cookie (MV3 Extension)
+   Homepage: https://easylist.to/
+   Sources:  https://easylist.to/easylist/easylist.txt
+             https://easylist.to/easylist/easyprivacy.txt
+             https://easylist-downloads.adblockplus.org/easylistportuguese.txt
+             https://easylist.to/easylist/fanboy-social.txt
+             https://secure.fanboy.co.nz/fanboy-cookiemonster.txt
+   License:  Dual-licensed under GNU GPL-3.0 and CC BY-SA 3.0
+   Texts:    https://www.gnu.org/licenses/gpl-3.0.html
+             https://creativecommons.org/licenses/by-sa/3.0/
+   Compiled: ads_core.json (4724 rules, 57533 unique domains: 4219 block, 505 allow)
+             privacy.json (11497 rules, 47371 unique domains: 10577 block, 920 allow)
+             br_regional.json (241 rules, 68 unique domains: 218 block, 23 allow)
+             cookies.json (1824 rules, 340 unique domains: 1375 block, 449 allow; optional, disabled by default)
+             cosmetic.css (pure global hiding selectors minus #@# exceptions)
+
+3. uBlock Origin Filter Lists — uAssets (MV3 Extension, privacy + selected network rules)
+   Project:  https://github.com/uBlockOrigin/uAssets
+   Sources:  https://raw.githubusercontent.com/uBlockOrigin/uAssets/master/filters/privacy.txt
+             https://raw.githubusercontent.com/uBlockOrigin/uAssets/master/filters/annoyances-cookies.txt
+             https://raw.githubusercontent.com/uBlockOrigin/uAssets/master/filters/filters.txt
+             https://raw.githubusercontent.com/uBlockOrigin/uAssets/master/filters/quick-fixes.txt
+   License:  GNU General Public License v3.0 (GNU GPL-3.0)
+   Text:     https://www.gnu.org/licenses/gpl-3.0.html
+   Compiled: privacy.json (includes 862 rules from uAssets/privacy.txt)
+             ad_recovery.json (638 rules, 201 unique domains: 362 block, 276 allow;
+             753 from filters.txt + 17 from quick-fixes.txt,
+             combined with local scripts/ad-recovery-domains.txt)
+
+4. Peter Lowe's Ad and Tracking Server List (MV3 Extension — ads_core.json)
+   Homepage: https://pgl.yoyo.org/adservers/
+   Source:   https://pgl.yoyo.org/adservers/serverlist.php?hostformat=adblockplus&showintro=0&mimetype=plaintext
+   License:  Permissive / Attribution (https://pgl.yoyo.org/adservers/policy_details.php)
+   Compiled: ads_core.json (merged & coalesced with EasyList — 3566 ad/tracker domains)
+--------------------------------------------------------------------------------
+================================================================================

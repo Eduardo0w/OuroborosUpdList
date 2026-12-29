@@ -1,0 +1,41 @@
+{
+  "schema_version": 1,
+  "updated_at": "2026-12-29T17:17:52.703Z",
+  "files": {
+    "ad_recovery.json": {
+      "path": "ouroboros-shield-ext/rules/ad_recovery.json",
+      "sha256": "c0dfc37d29b3923dfa88fccc8d3656f17ed27e61be9f979cac4135d567a248c3",
+      "size": 112649
+    },
+    "ads_core.json": {
+      "path": "ouroboros-shield-ext/rules/ads_core.json",
+      "sha256": "1cc1c03fe713c6f7feb093104b73ab500743cddcdec4ed634e7b64cc1fbc8874",
+      "size": 1916226
+    },
+    "br_regional.json": {
+      "path": "ouroboros-shield-ext/rules/br_regional.json",
+      "sha256": "2fb3069e16d563fa4089f3ed8c32fbd3a533be03aab15976cf0528c40cefdce0",
+      "size": 40504
+    },
+    "cookies.json": {
+      "path": "ouroboros-shield-ext/rules/cookies.json",
+      "sha256": "5ead46327fc09c23f1b05f52e1efa736f6c779426b47cdd5fb2cbd7f3546a44c",
+      "size": 328552
+    },
+    "cosmetic.css": {
+      "path": "ouroboros-shield-ext/rules/cosmetic.css",
+      "sha256": "bd03b887b6c870377812e19b99f54ace96f918b4b0326c6a3321622e7c4d28fe",
+      "size": 218605
+    },
+    "privacy.json": {
+      "path": "ouroboros-shield-ext/rules/privacy.json",
+      "sha256": "5845b3e52ffba390d3758497933a8b068b46e0e69789eb1bd8824a43c0d6d4a9",
+      "size": 2815499
+    },
+    "youtube_cosmetic.css": {
+      "path": "ouroboros-shield-ext/rules/youtube_cosmetic.css",
+      "sha256": "b5cfee4c14aa447799623df0054a10f737b057b2c09d40dffade905d57a830d9",
+      "size": 713
+    }
+  }
+}

@@ -28,8 +28,8 @@ affiliation with or endorsement by the authors/maintainers of these lists.
    License:  Dual-licensed under GNU GPL-3.0 and CC BY-SA 3.0
    Texts:    https://www.gnu.org/licenses/gpl-3.0.html
              https://creativecommons.org/licenses/by-sa/3.0/
-   Compiled: ads_core.json (4724 rules, 57493 unique domains: 4219 block, 505 allow)
-             privacy.json (11497 rules, 47368 unique domains: 10577 block, 920 allow)
+   Compiled: ads_core.json (4724 rules, 57533 unique domains: 4219 block, 505 allow)
+             privacy.json (11497 rules, 47371 unique domains: 10577 block, 920 allow)
              br_regional.json (241 rules, 68 unique domains: 218 block, 23 allow)
              cookies.json (1824 rules, 340 unique domains: 1375 block, 449 allow; optional, disabled by default)
              cosmetic.css (pure global hiding selectors minus #@# exceptions)
