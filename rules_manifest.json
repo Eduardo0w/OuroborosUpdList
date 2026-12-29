@@ -1,6 +1,6 @@
 {
   "schema_version": 1,
-  "updated_at": "2026-12-29T17:17:52.703Z",
+  "updated_at": "2026-12-29T17:21:10.299Z",
   "files": {
     "ad_recovery.json": {
       "path": "ouroboros-shield-ext/rules/ad_recovery.json",
