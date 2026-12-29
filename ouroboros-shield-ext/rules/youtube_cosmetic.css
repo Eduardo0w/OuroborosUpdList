@@ -1,0 +1,21 @@
+/* Ouroboros Shield — Isolated YouTube Ad & Promo Cosmetic Rules
+ * Loaded ONLY on *.youtube.com when the `youtube_ads` layer is enabled.
+ * Intentionally excludes tp-yt-paper-dialog, yt-confirm-dialog-renderer, generic shelves, Shorts, and comments.
+ */
+ytd-ad-slot-renderer,
+ytd-in-feed-ad-layout-renderer,
+ytd-promoted-sparkles-web-renderer,
+ytd-promoted-video-renderer,
+ytd-display-ad-renderer,
+ytd-action-companion-ad-renderer,
+ytd-companion-slot-renderer,
+ytd-player-legacy-desktop-watch-ads-renderer,
+ytd-banner-promo-renderer-background,
+ytd-statement-banner-renderer,
+#masthead-ad,
+#player-ads,
+.ytp-ad-overlay-slot,
+.ytp-ad-overlay-container,
+yt-mealbar-promo-renderer {
+  display: none !important;
+}

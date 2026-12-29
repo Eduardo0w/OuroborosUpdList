@@ -1,0 +1,79 @@
+name: Atualizar regras do Ouroboros Shield
+
+on:
+  schedule:
+    # Toda segunda-feira às 09:00 UTC (06:00 BRT)
+    - cron: "0 9 * * 1"
+  workflow_dispatch:
+
+permissions:
+  contents: write
+  pull-requests: write
+
+concurrency:
+  group: update-shield-rules
+  cancel-in-progress: false
+
+jobs:
+  update-rules:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout do repositório
+        uses: actions/checkout@v4
+
+      - name: Configurar Node.js 22
+        uses: actions/setup-node@v4
+        with:
+          node-version: "22"
+
+      - name: Recompilar listas de filtros
+        run: node scripts/build-extension-rules.mjs
+
+      - name: Verificar alterações nos arquivos gerados
+        id: changes
+        run: |
+          if [ -n "$(git status --porcelain ouroboros-shield-ext/rules THIRD_PARTY_LICENSES.txt)" ]; then
+            echo "changed=true" >> "$GITHUB_OUTPUT"
+          else
+            echo "changed=false" >> "$GITHUB_OUTPUT"
+          fi
+
+      - name: Validar JSONs em ouroboros-shield-ext/rules/
+        if: steps.changes.outputs.changed == 'true'
+        run: |
+          node -e '
+            const fs = require("node:fs");
+            const path = require("node:path");
+            const dir = "ouroboros-shield-ext/rules";
+            const files = fs.readdirSync(dir).filter((f) => f.endsWith(".json")).sort();
+            if (files.length === 0) {
+              throw new Error(`Nenhum arquivo .json encontrado em ${dir}`);
+            }
+            for (const file of files) {
+              const fullPath = path.join(dir, file);
+              const parsed = JSON.parse(fs.readFileSync(fullPath, "utf8"));
+              const detail = Array.isArray(parsed) ? `${parsed.length} regras` : typeof parsed;
+              console.log(`OK: ${fullPath} (${detail})`);
+            }
+          '
+
+      - name: Criar Pull Request com regras atualizadas
+        if: steps.changes.outputs.changed == 'true'
+        uses: peter-evans/create-pull-request@v7
+        with:
+          branch: bot/update-shield-rules
+          delete-branch: true
+          commit-message: "chore(shield): update compiled filter rules"
+          title: "chore(shield): atualização automática das listas de filtros"
+          body: |
+            ## Atualização automática das listas do Ouroboros Shield
+
+            As listas de filtros foram recompiladas automaticamente via `node scripts/build-extension-rules.mjs` e todos os arquivos `.json` em `ouroboros-shield-ext/rules/` foram validados com `JSON.parse`.
+
+            ### Checklist antes e depois do merge
+            - [ ] Conferir o diff das regras geradas em `ouroboros-shield-ext/rules/` e das licenças em `THIRD_PARTY_LICENSES.txt`.
+            - [ ] Após o merge, copiar `ouroboros-shield-ext/rules/` e `THIRD_PARTY_LICENSES.txt` para o projeto principal da Ouroboros Hub.
+            - [ ] Se `THIRD_PARTY_LICENSES.txt` tiver sido alterado, atualizar também a cópia de `THIRD_PARTY_LICENSES.txt` no repositório público.
+          add-paths: |
+            ouroboros-shield-ext/rules
+            THIRD_PARTY_LICENSES.txt

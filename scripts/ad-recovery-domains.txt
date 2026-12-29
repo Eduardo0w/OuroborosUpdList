@@ -1,0 +1,73 @@
+# Ouroboros Shield — Aggressive Popunder, Redirect & Native Ad Network List (Versioned Local Source)
+# Every entry here is compiled into rules/ad_recovery.json via `condition.requestDomains`
+# (covering root domain + all rotating subdomains natively in Chromium MV3 DNR).
+# Pure lowercase hostnames only (no protocol, no path, no wildcards).
+#
+# Note: Ad-Shield, Blockthrough, Admiral, Snigel, NitroPay, Playwire/Intergient, Freestar,
+# Venatus, Raptive/AdThrive, Mediavine, Ezoic, Publift, AdRecover, AdDefend, AdBack, PageFair,
+# and error-report domains are intentionally excluded to prevent anti-adblock redirect loops
+# (`report.error-report.com`). Users may still block any domain manually in the popup.
+
+# Outstream Video Ad Players
+primis.tech
+connatix.com
+teads.tv
+
+# Aggressive Popunder / Redirect / Bypass Ad Networks
+popads.net
+popcash.net
+propellerads.com
+propellerclick.com
+exoclick.com
+exosrv.com
+realsrv.com
+magsrv.com
+pemsrv.com
+tsyndicate.com
+tsyndicate.net
+adsterra.com
+highperformanceformat.com
+topcreativeformat.com
+profitablegate.com
+profitabledisplaynetwork.com
+monetag.com
+alwingulla.com
+acscdn.com
+hilltopads.net
+hilltopads.com
+clickadu.com
+juicyads.com
+trafficstars.com
+adspyglass.com
+galaksion.com
+admaven.com
+ad-maven.com
+bidgear.com
+mgid.com
+adskeeper.com
+adskeeper.co.uk
+revcontent.com
+onclkds.com
+pushame.com
+notix.io
+vidoomy.com
+adcash.com
+richpush.co
+evadav.com
+rollerads.com
+mondiad.com
+adxadserv.com
+clickaine.com
+clickadilla.com
+zeropark.com
+adsco.re
+wpadmngr.com
+rtmark.net
+clksite.com
+plugrush.com
+trafficjunky.net
+trafficfactory.biz
+adtng.com
+pushub.net
+pushwhy.com
+notifpush.com
