@@ -29,33 +29,50 @@ jobs:
       - name: Recompilar listas de filtros
         run: node scripts/build-extension-rules.mjs
 
-      - name: Verificar alterações nos arquivos gerados
-        id: changes
-        run: |
-          if [ -n "$(git status --porcelain ouroboros-shield-ext/rules THIRD_PARTY_LICENSES.txt)" ]; then
-            echo "changed=true" >> "$GITHUB_OUTPUT"
-          else
-            echo "changed=false" >> "$GITHUB_OUTPUT"
-          fi
-
-      - name: Validar JSONs em ouroboros-shield-ext/rules/
-        if: steps.changes.outputs.changed == 'true'
+      - name: Gerar rules_manifest.json com SHA-256
         run: |
           node -e '
             const fs = require("node:fs");
             const path = require("node:path");
+            const crypto = require("node:crypto");
+
             const dir = "ouroboros-shield-ext/rules";
-            const files = fs.readdirSync(dir).filter((f) => f.endsWith(".json")).sort();
-            if (files.length === 0) {
-              throw new Error(`Nenhum arquivo .json encontrado em ${dir}`);
+            const allowed = fs.readdirSync(dir)
+              .filter((f) => f.endsWith(".json") || f.endsWith(".css"))
+              .sort();
+
+            const files = {};
+            for (const name of allowed) {
+              const fullPath = path.join(dir, name);
+              const buf = fs.readFileSync(fullPath);
+              if (name.endsWith(".json")) {
+                JSON.parse(buf.toString("utf8"));
+              }
+              files[name] = {
+                path: `${dir}/${name}`,
+                sha256: crypto.createHash("sha256").update(buf).digest("hex"),
+                size: buf.length
+              };
             }
-            for (const file of files) {
-              const fullPath = path.join(dir, file);
-              const parsed = JSON.parse(fs.readFileSync(fullPath, "utf8"));
-              const detail = Array.isArray(parsed) ? `${parsed.length} regras` : typeof parsed;
-              console.log(`OK: ${fullPath} (${detail})`);
-            }
+
+            const manifest = {
+              schema_version: 1,
+              updated_at: new Date().toISOString(),
+              files
+            };
+
+            fs.writeFileSync("rules_manifest.json", JSON.stringify(manifest, null, 2) + "\n", "utf8");
+            console.log(`Manifesto gerado com ${Object.keys(files).length} arquivos.`);
           '
+
+      - name: Verificar alterações nos arquivos gerados
+        id: changes
+        run: |
+          if [ -n "$(git status --porcelain ouroboros-shield-ext/rules THIRD_PARTY_LICENSES.txt rules_manifest.json)" ]; then
+            echo "changed=true" >> "$GITHUB_OUTPUT"
+          else
+            echo "changed=false" >> "$GITHUB_OUTPUT"
+          fi
 
       - name: Criar Pull Request com regras atualizadas
         if: steps.changes.outputs.changed == 'true'
@@ -63,17 +80,13 @@ jobs:
         with:
           branch: bot/update-shield-rules
           delete-branch: true
-          commit-message: "chore(shield): update compiled filter rules"
+          commit-message: "chore(shield): update compiled filter rules and manifest"
           title: "chore(shield): atualização automática das listas de filtros"
           body: |
             ## Atualização automática das listas do Ouroboros Shield
 
-            As listas de filtros foram recompiladas automaticamente via `node scripts/build-extension-rules.mjs` e todos os arquivos `.json` em `ouroboros-shield-ext/rules/` foram validados com `JSON.parse`.
-
-            ### Checklist antes e depois do merge
-            - [ ] Conferir o diff das regras geradas em `ouroboros-shield-ext/rules/` e das licenças em `THIRD_PARTY_LICENSES.txt`.
-            - [ ] Após o merge, copiar `ouroboros-shield-ext/rules/` e `THIRD_PARTY_LICENSES.txt` para o projeto principal da Ouroboros Hub.
-            - [ ] Se `THIRD_PARTY_LICENSES.txt` tiver sido alterado, atualizar também a cópia de `THIRD_PARTY_LICENSES.txt` no repositório público.
+            As listas foram recompiladas, os JSONs foram validados e o `rules_manifest.json` (com SHA-256) foi atualizado.
           add-paths: |
             ouroboros-shield-ext/rules
             THIRD_PARTY_LICENSES.txt
+            rules_manifest.json
